@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Executive Stakeholder Digest</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        textarea, button, pre {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        pre {
+            background-color: #282c34;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>QA Executive Stakeholder Digest</h1>
+    <textarea id="input" rows="10" cols="50">
+{
+    "failures": 2,
+    "total": 100
+}
+    </textarea>
+    <button id="run">Run</button>
+    <pre id="output"></pre>
+
+    <script>
+        function calculateRisk(metrics) {
+            return metrics['failures'] / metrics['total'];
+        }
+
+        function summarizeRisk(risk) {
+            if (risk < 0.05) {
+                return "Low";
+            } else if (risk < 0.2) {
+                return "Medium";
+            } else {
+                return "High";
+            }
+        }
+
+        function formatSummary(summary, risk) {
+            return {
+                "summary": summary,
+                "risk_level": risk
+            };
+        }
+
+        function runDemo() {
+            const input = document.getElementById('input').value;
+            const metrics = JSON.parse(input);
+            const risk = calculateRisk(metrics);
+            const summary = summarizeRisk(risk);
+            const result = formatSummary(summary, risk);
+            document.getElementById('output').textContent = JSON.stringify(result, null, 2);
+        }
+
+        document.getElementById('run').addEventListener('click', runDemo);
+        runDemo();
+    </script>
+</body>
+</html>
